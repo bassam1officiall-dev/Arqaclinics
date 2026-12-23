@@ -1,4 +1,5 @@
 import { buildWhatsAppUrl, clinicConfig } from "@/data/clinic";
+import { ClinicLogo } from "@/components/ClinicLogo";
 import { StickyHeader } from "@/components/StickyHeader";
 import {
   ClinicPhotosSection,
@@ -58,12 +59,10 @@ export function ClinicPageClient({ photos }: ClinicPageClientProps) {
                   <a
                     href={`tel:${primaryPhone.tel}`}
                     aria-label={`اتصل الآن على ${primaryPhone.display}`}
-                    className="inline-flex min-h-[48px] items-center justify-center rounded-[4px] bg-[#006838] px-6 py-3 text-[17px] font-bold text-white transition-colors duration-200 hover:bg-[#00522C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006838] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF7]"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-[10px] rounded-[4px] bg-[#006838] px-6 py-3 text-[17px] font-bold text-white transition-colors duration-200 hover:bg-[#00522C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006838] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF7]"
                   >
-                    اتصل{" "}
-                    <span className="ms-1.5" dir="ltr">
-                      {primaryPhone.display}
-                    </span>
+                    <span>اتصل</span>
+                    <span dir="ltr">{primaryPhone.display}</span>
                   </a>
 
                   <a
@@ -124,6 +123,33 @@ export function ClinicPageClient({ photos }: ClinicPageClientProps) {
           </div>
         </section>
 
+        {/* منيو موبايل بسيط تحت الهيرو */}
+        <nav
+          aria-label="أقسام الصفحة"
+          className="no-print border-t border-[#D9D9D2] bg-[#FAFAF7] md:hidden"
+        >
+          <div className="mx-auto grid max-w-6xl grid-cols-3 divide-x divide-x-reverse divide-[#D9D9D2] px-4">
+            <a
+              href="#specialties"
+              className="inline-flex min-h-[44px] items-center justify-start px-1 text-[15px] font-medium text-[#14201C] transition-colors duration-200 hover:text-[#006838] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#006838]"
+            >
+              التخصصات
+            </a>
+            <a
+              href="#services"
+              className="inline-flex min-h-[44px] items-center justify-start ps-3 text-[15px] font-medium text-[#14201C] transition-colors duration-200 hover:text-[#006838] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#006838]"
+            >
+              الخدمات
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex min-h-[44px] items-center justify-start ps-3 text-[15px] font-medium text-[#14201C] transition-colors duration-200 hover:text-[#006838] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#006838]"
+            >
+              تواصل
+            </a>
+          </div>
+        </nav>
+
         {/* صور العيادة (تختفي تمامًا إذا لم توجد ملفات داخل public/clinic/) */}
         <ClinicPhotosSection photos={photos} />
 
@@ -136,7 +162,7 @@ export function ClinicPageClient({ photos }: ClinicPageClientProps) {
         {/* التواصل والخريطة */}
         <section
           id="contact"
-          className="border-t border-[#D9D9D2] bg-[#FAFAF7] pt-24 pb-12"
+          className="scroll-mt-16 border-t border-[#D9D9D2] bg-[#FAFAF7] pt-24 pb-12"
         >
           <div className="mx-auto max-w-6xl px-4 text-start">
             <h2 className="mb-8 text-[28px] font-bold leading-[1.2] text-[#14201C] md:text-[36px]">
@@ -243,13 +269,16 @@ export function ClinicPageClient({ photos }: ClinicPageClientProps) {
       {/* الفوتر */}
       <footer className="no-print border-t border-[#D9D9D2] bg-[#FAFAF7] py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-start md:flex-row md:items-center">
-          <div className="space-y-1">
-            <p className="text-[16px] font-bold text-[#14201C]">
-              {clinicConfig.fullName}
-            </p>
-            <p className="text-[14px] text-[#14201C]/80">
-              {clinicConfig.hours}، {clinicConfig.location}
-            </p>
+          <div className="flex items-center gap-4">
+            <ClinicLogo variant="full" size="md" />
+            <div className="space-y-1">
+              <p className="text-[16px] font-bold text-[#14201C]">
+                {clinicConfig.fullName}
+              </p>
+              <p className="text-[14px] text-[#14201C]/80">
+                {clinicConfig.hours}، {clinicConfig.location}
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] font-medium">
@@ -282,9 +311,9 @@ export function ClinicPageClient({ photos }: ClinicPageClientProps) {
           <a
             href="tel:+201271914172"
             aria-label="اتصل الآن على 012 71 91 41 72"
-            className="col-span-2 inline-flex min-h-[56px] items-center justify-center rounded-none bg-[#006838] px-4 text-[17px] font-bold text-white transition-colors duration-200 hover:bg-[#00522C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+            className="col-span-2 inline-flex min-h-[56px] items-center justify-center gap-[10px] rounded-none bg-[#006838] px-4 text-[17px] font-bold text-white transition-colors duration-200 hover:bg-[#00522C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
           >
-            اتصل الآن
+            <span>اتصل الآن</span>
           </a>
           <a
             href={reviewUrl}

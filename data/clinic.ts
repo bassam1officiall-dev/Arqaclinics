@@ -92,7 +92,7 @@ export const clinicConfig = {
   /** أرقام التواصل المباشر (الأساسي أولًا) */
   phones: [
     { display: "012 71 91 41 72", tel: "01271914172", label: "الرقم الأساسي" },
-    { display: "012 71 91 41 76", tel: "01271914176" },
+    { display: "012 71 91 41 76", tel: "01271914176", label: "رقم إضافي" },
     { display: "02 380 285 91", tel: "0238028591", label: "أرضي" },
   ] as ClinicPhone[],
 
