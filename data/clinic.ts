@@ -80,7 +80,7 @@ export const clinicConfig = {
   fullName: "عيادات أرقى التخصصية (ARQA Clinics)",
   location: "البدرشين، الجيزة",
   address:
-    "طريق مصر أسيوط السريع، البدرشين، الجيزة — بجوار البنك الأهلي المصري، أعلى صيدلية د. أحمد شكري",
+    "طريق مصر أسيوط السريع، البدرشين، الجيزة، بجوار البنك الأهلي المصري، أعلى صيدلية د. أحمد شكري",
   plusCode: "R7WM+X9",
   hours: "مفتوح ٢٤ ساعة طول الأسبوع (٢٤/٧)",
   description: "مركز طبي، وطوارئ ٢٤ ساعة",
@@ -345,17 +345,25 @@ export function buildWhatsAppUrl(message?: string): string {
   return `${base}?text=${encodeURIComponent(message)}`;
 }
 
-/** رسالة حجز واتساب مخصصة باسم التخصص والدكتور إن وُجد */
+/** رسالة حجز واتساب مخصصة حسب وجود دكتور من عدمه */
 export function buildBookingMessage(
   specialtyName?: string,
   doctorName?: string
 ): string {
-  const lines = [`السلام عليكم، أرغب في الاستفسار أو الحجز في ${clinicConfig.nameAr}`];
-  if (specialtyName && specialtyName !== PLACEHOLDER_TEXT) {
-    lines.push(`التخصص: ${specialtyName}`);
+  const hasSpecialty =
+    Boolean(specialtyName) &&
+    specialtyName!.trim() !== "" &&
+    specialtyName !== PLACEHOLDER_TEXT;
+  const hasDoctor =
+    Boolean(doctorName) &&
+    doctorName!.trim() !== "" &&
+    doctorName !== PLACEHOLDER_TEXT;
+
+  if (hasSpecialty && hasDoctor) {
+    return `السلام عليكم، عايز أحجز ${specialtyName} مع ${doctorName}`;
   }
-  if (doctorName && doctorName !== PLACEHOLDER_TEXT) {
-    lines.push(`الدكتور: ${doctorName}`);
+  if (hasSpecialty) {
+    return `السلام عليكم، عايز أسأل عن مواعيد ${specialtyName}`;
   }
-  return lines.join("\n");
+  return `السلام عليكم، أرغب في الاستفسار من ${clinicConfig.nameAr}`;
 }

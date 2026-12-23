@@ -29,7 +29,8 @@ export function ServicesSection() {
                     <a
                       href={`tel:${service.phone.tel}`}
                       dir="ltr"
-                      className="inline-flex min-h-[44px] items-center font-bold text-[#006838] underline decoration-[#006838]/60 underline-offset-4 transition-colors hover:text-[#00522C] md:min-h-0"
+                      aria-label={`اتصل برقم الصيدلية ${service.phone.display}`}
+                      className="inline-flex min-h-[44px] items-center font-bold text-[#006838] underline decoration-[#006838]/60 underline-offset-4 transition-colors duration-200 hover:text-[#00522C] focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006838] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF7] md:min-h-0"
                     >
                       {service.phone.display}
                     </a>

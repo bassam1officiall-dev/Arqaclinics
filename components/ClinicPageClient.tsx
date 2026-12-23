@@ -1,12 +1,18 @@
-"use client";
-
 import { buildWhatsAppUrl, clinicConfig } from "@/data/clinic";
 import { StickyHeader } from "@/components/StickyHeader";
+import {
+  ClinicPhotosSection,
+  type ClinicPhotoItem,
+} from "@/components/ClinicPhotosSection";
 import { SpecialtiesSection } from "@/components/SpecialtiesSection";
 import { ServicesSection } from "@/components/ServicesSection";
 import { ReviewSection } from "@/components/ReviewSection";
 
-export function ClinicPageClient() {
+interface ClinicPageClientProps {
+  photos: ClinicPhotoItem[];
+}
+
+export function ClinicPageClient({ photos }: ClinicPageClientProps) {
   const primaryPhone = clinicConfig.phones[0];
   const whatsappUrl = buildWhatsAppUrl(
     `السلام عليكم، أرغب في التواصل مع ${clinicConfig.nameAr}`
@@ -18,11 +24,19 @@ export function ClinicPageClient() {
       id="top"
       className="min-h-screen overflow-x-clip bg-[#FAFAF7] pb-[calc(72px+env(safe-area-inset-bottom))] text-[#14201C] md:pb-0"
     >
+      {/* رابط تخطي سريع للوصول بالكيبورد */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-[4px] focus:bg-[#006838] focus:px-4 focus:py-2 focus:text-[15px] focus:font-bold focus:text-white"
+      >
+        انتقل إلى المحتوى الرئيسي
+      </a>
+
       {/* الهيدر */}
       <StickyHeader />
 
-      <main className="no-print">
-        {/* الهيرو — pt-10 pb-6 */}
+      <main id="main-content" className="no-print">
+        {/* الهيرو */}
         <section className="bg-[#FAFAF7] pt-10 pb-6">
           <div className="mx-auto max-w-6xl px-4 text-start">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end md:gap-10">
@@ -43,7 +57,8 @@ export function ClinicPageClient() {
                 <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
                   <a
                     href={`tel:${primaryPhone.tel}`}
-                    className="inline-flex min-h-[48px] items-center justify-center rounded-[4px] bg-[#006838] px-6 py-3 text-[17px] font-bold text-white transition-colors hover:bg-[#00522C]"
+                    aria-label={`اتصل الآن على ${primaryPhone.display}`}
+                    className="inline-flex min-h-[48px] items-center justify-center rounded-[4px] bg-[#006838] px-6 py-3 text-[17px] font-bold text-white transition-colors duration-200 hover:bg-[#00522C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006838] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF7]"
                   >
                     اتصل{" "}
                     <span className="ms-1.5" dir="ltr">
@@ -55,7 +70,8 @@ export function ClinicPageClient() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center text-[17px] font-medium text-[#14201C] underline decoration-[#14201C]/50 underline-offset-4 transition-colors hover:text-[#006838] hover:decoration-[#006838]"
+                    aria-label="احجز أو اسأل على واتساب"
+                    className="inline-flex min-h-[44px] items-center text-[17px] font-medium text-[#14201C] underline decoration-[#14201C]/50 underline-offset-4 transition-colors duration-200 hover:text-[#006838] hover:decoration-[#006838] focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006838] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF7]"
                   >
                     احجز أو اسأل على واتساب
                   </a>
@@ -65,32 +81,33 @@ export function ClinicPageClient() {
               {/* شريط الأرقام + لينك الخريطة: 4 أعمدة على الشمال في الديسكتوب */}
               <div className="md:col-span-4">
                 <div className="grid grid-cols-3 border-y border-[#D9D9D2] md:grid-cols-1">
-                  <div className="pe-2 py-3.5 md:border-b md:border-[#D9D9D2] md:pe-0 md:py-4">
+                  <div className="py-3.5 pe-2 md:border-b md:border-[#D9D9D2] md:py-4 md:pe-0">
                     <p className="text-[24px] font-bold leading-tight text-[#14201C] sm:text-[32px]">
                       ٢٤/٧
                     </p>
-                    <p className="mt-1 text-[13px] leading-snug text-[#14201C]/75 sm:text-[14px]">
+                    <p className="mt-1 text-[13px] leading-snug text-[#14201C]/80 sm:text-[14px]">
                       مفتوح طول الأسبوع
                     </p>
                   </div>
 
                   <a
                     href="#specialties"
-                    className="block border-s border-[#D9D9D2] px-2 py-3.5 transition-colors hover:text-[#006838] md:border-s-0 md:border-b md:px-0 md:py-4"
+                    aria-label="انتقل إلى قائمة ١٤ تخصص"
+                    className="block border-s border-[#D9D9D2] px-2 py-3.5 transition-colors duration-200 hover:text-[#006838] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#006838] md:border-s-0 md:border-b md:px-0 md:py-4"
                   >
                     <p className="text-[24px] font-bold leading-tight text-[#006838] sm:text-[32px]">
                       ١٤
                     </p>
-                    <p className="mt-1 text-[13px] leading-snug text-[#14201C]/75 underline decoration-[#D9D9D2] underline-offset-4 sm:text-[14px]">
+                    <p className="mt-1 text-[13px] leading-snug text-[#14201C]/80 underline decoration-[#D9D9D2] underline-offset-4 sm:text-[14px]">
                       تخصص
                     </p>
                   </a>
 
-                  <div className="border-s border-[#D9D9D2] ps-2 py-3.5 md:border-s-0 md:ps-0 md:py-4">
+                  <div className="border-s border-[#D9D9D2] py-3.5 ps-2 md:border-s-0 md:py-4 md:ps-0">
                     <p className="text-[24px] font-bold leading-tight text-[#14201C] sm:text-[32px]">
                       ٢٤ ساعة
                     </p>
-                    <p className="mt-1 text-[13px] leading-snug text-[#14201C]/75 sm:text-[14px]">
+                    <p className="mt-1 text-[13px] leading-snug text-[#14201C]/80 sm:text-[14px]">
                       صيدلية تحت العيادة
                     </p>
                   </div>
@@ -98,7 +115,7 @@ export function ClinicPageClient() {
 
                 <a
                   href="#contact"
-                  className="mt-3 hidden items-center text-[15px] font-medium text-[#006838] underline decoration-[#006838]/60 underline-offset-4 hover:text-[#00522C] md:inline-flex"
+                  className="mt-3 hidden min-h-[44px] items-center text-[15px] font-medium text-[#006838] underline decoration-[#006838]/60 underline-offset-4 transition-colors duration-200 hover:text-[#00522C] focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006838] md:inline-flex"
                 >
                   الموقع والأرقام على الخريطة
                 </a>
@@ -107,13 +124,16 @@ export function ClinicPageClient() {
           </div>
         </section>
 
-        {/* التخصصات — py-20 */}
+        {/* صور العيادة (تختفي تمامًا إذا لم توجد ملفات داخل public/clinic/) */}
+        <ClinicPhotosSection photos={photos} />
+
+        {/* التخصصات */}
         <SpecialtiesSection />
 
-        {/* الخدمات — py-12 */}
+        {/* الخدمات */}
         <ServicesSection />
 
-        {/* التواصل والخريطة — pt-24 pb-12 */}
+        {/* التواصل والخريطة */}
         <section
           id="contact"
           className="border-t border-[#D9D9D2] bg-[#FAFAF7] pt-24 pb-12"
@@ -131,8 +151,10 @@ export function ClinicPageClient() {
                     {clinicConfig.address}
                   </p>
                   <p className="text-[15px] font-medium text-[#14201C]/80">
-                    {clinicConfig.hours} — Plus Code:{" "}
-                    <span dir="ltr">{clinicConfig.plusCode}</span>
+                    {clinicConfig.hours}
+                  </p>
+                  <p className="text-[14px] text-[#14201C]/80">
+                    Plus Code: <span dir="ltr">{clinicConfig.plusCode}</span>
                   </p>
                 </div>
 
@@ -146,12 +168,13 @@ export function ClinicPageClient() {
                       <a
                         href={`tel:${phone.tel}`}
                         dir="ltr"
-                        className="inline-flex min-h-[44px] items-center text-[24px] font-bold text-[#14201C] transition-colors hover:text-[#006838]"
+                        aria-label={`اتصل على الرقم ${phone.display}`}
+                        className="inline-flex min-h-[44px] items-center text-[24px] font-bold text-[#14201C] transition-colors duration-200 hover:text-[#006838] focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006838]"
                       >
                         {phone.display}
                       </a>
                       {phone.label && (
-                        <span className="text-[14px] text-[#14201C]/70">
+                        <span className="text-[14px] text-[#14201C]/80">
                           {phone.label}
                         </span>
                       )}
@@ -165,7 +188,7 @@ export function ClinicPageClient() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center text-[#006838] underline underline-offset-4 hover:text-[#00522C]"
+                    className="inline-flex min-h-[44px] items-center text-[#006838] underline underline-offset-4 transition-colors duration-200 hover:text-[#00522C] focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006838]"
                   >
                     واتساب
                   </a>
@@ -173,7 +196,7 @@ export function ClinicPageClient() {
                     href={clinicConfig.GOOGLE_MAPS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 hover:text-[#006838] hover:decoration-[#006838]"
+                    className="inline-flex min-h-[44px] items-center text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 transition-colors duration-200 hover:text-[#006838] hover:decoration-[#006838] focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006838]"
                   >
                     افتح على خرائط جوجل
                   </a>
@@ -181,7 +204,7 @@ export function ClinicPageClient() {
                     href={clinicConfig.facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 hover:text-[#006838] hover:decoration-[#006838]"
+                    className="inline-flex min-h-[44px] items-center text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 transition-colors duration-200 hover:text-[#006838] hover:decoration-[#006838] focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006838]"
                   >
                     فيسبوك
                   </a>
@@ -189,7 +212,7 @@ export function ClinicPageClient() {
                     href={clinicConfig.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 hover:text-[#006838] hover:decoration-[#006838]"
+                    className="inline-flex min-h-[44px] items-center text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 transition-colors duration-200 hover:text-[#006838] hover:decoration-[#006838] focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006838]"
                   >
                     إنستجرام
                   </a>
@@ -213,7 +236,7 @@ export function ClinicPageClient() {
           </div>
         </section>
 
-        {/* التقييم — py-6 */}
+        {/* التقييم */}
         <ReviewSection />
       </main>
 
@@ -224,8 +247,8 @@ export function ClinicPageClient() {
             <p className="text-[16px] font-bold text-[#14201C]">
               {clinicConfig.fullName}
             </p>
-            <p className="text-[14px] text-[#14201C]/75">
-              {clinicConfig.hours} — {clinicConfig.location}
+            <p className="text-[14px] text-[#14201C]/80">
+              {clinicConfig.hours}، {clinicConfig.location}
             </p>
           </div>
 
@@ -234,7 +257,7 @@ export function ClinicPageClient() {
               href={clinicConfig.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 hover:text-[#006838] hover:decoration-[#006838]"
+              className="inline-flex min-h-[44px] items-center text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 transition-colors duration-200 hover:text-[#006838] hover:decoration-[#006838] focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006838]"
             >
               فيسبوك
             </a>
@@ -242,7 +265,7 @@ export function ClinicPageClient() {
               href={clinicConfig.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 hover:text-[#006838] hover:decoration-[#006838]"
+              className="inline-flex min-h-[44px] items-center text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 transition-colors duration-200 hover:text-[#006838] hover:decoration-[#006838] focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006838]"
             >
               إنستجرام
             </a>
@@ -258,7 +281,8 @@ export function ClinicPageClient() {
         <div className="grid min-h-[56px] grid-cols-3 items-stretch">
           <a
             href="tel:+201271914172"
-            className="col-span-2 inline-flex min-h-[56px] items-center justify-center rounded-none bg-[#006838] px-4 text-[17px] font-bold text-white transition-colors hover:bg-[#00522C]"
+            aria-label="اتصل الآن على 012 71 91 41 72"
+            className="col-span-2 inline-flex min-h-[56px] items-center justify-center rounded-none bg-[#006838] px-4 text-[17px] font-bold text-white transition-colors duration-200 hover:bg-[#00522C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
           >
             اتصل الآن
           </a>
@@ -266,7 +290,8 @@ export function ClinicPageClient() {
             href={reviewUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="col-span-1 inline-flex min-h-[56px] items-center justify-center border-s border-[#D9D9D2] px-2 text-start text-[13px] font-bold leading-tight text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 transition-colors hover:text-[#006838]"
+            aria-label="قيّم عيادات أرقى التخصصية على جوجل"
+            className="col-span-1 inline-flex min-h-[56px] items-center justify-center border-s border-[#D9D9D2] px-2 text-start text-[13px] font-bold leading-tight text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 transition-colors duration-200 hover:text-[#006838] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#006838]"
           >
             قيّمنا على جوجل
           </a>

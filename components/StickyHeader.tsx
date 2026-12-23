@@ -23,7 +23,7 @@ export function StickyHeader() {
           </span>
           <a
             href={`tel:${primaryPhone.tel}`}
-            className="shrink-0 text-[15px] font-bold text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 transition-colors hover:text-[#006838] hover:decoration-[#006838] sm:text-[17px]"
+            className="inline-flex min-h-[44px] shrink-0 items-center text-[15px] font-bold text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 transition-colors duration-200 hover:text-[#006838] hover:decoration-[#006838] focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006838] sm:text-[17px]"
             dir="ltr"
             aria-label={`اتصل على ${primaryPhone.display}`}
           >
