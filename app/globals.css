@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-ibm-plex-arabic), "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --color-medical-green: #15803d;
+  --color-medical-green-hover: #166534;
+  --color-medical-red: #dc2626;
+  --color-medical-bg: #f8fafc;
+  --color-medical-border: #e2e8f0;
+  --color-medical-ink: #0f172a;
+  --color-medical-muted: #475569;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-ibm-plex-arabic), "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* إخفاء شريط التمرير الأفقي في تبويبات التخصصات على الموبايل */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* إعدادات الطباعة: طباعة كارت الـ QR بمقاس A6 فقط */
+@page {
+  size: A6 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: 105mm;
+    height: 148mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: hidden !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-card {
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 105mm !important;
+    height: 148mm !important;
+    margin: 0 !important;
+    padding: 10mm !important;
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    z-index: 99999 !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
