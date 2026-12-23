@@ -86,8 +86,8 @@ export const clinicConfig = {
   description: "مركز طبي، وطوارئ ٢٤ ساعة",
   emergencyBadge: "طوارئ ٢٤ ساعة",
 
-  /** مسار شعار العيادة داخل مجلد public */
-  logoPath: "/logo.jpg",
+  /** مسار شعار العيادة الشفاف داخل مجلد public */
+  logoPath: "/logo.png",
 
   /** أرقام التواصل المباشر (الأساسي أولًا) */
   phones: [
