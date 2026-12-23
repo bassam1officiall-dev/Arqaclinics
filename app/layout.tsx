@@ -12,7 +12,7 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
 
 export const metadata: Metadata = {
   title: `${clinicConfig.fullName} | ${clinicConfig.description}`,
-  description: `${clinicConfig.nameAr} — ${clinicConfig.description} — ${clinicConfig.location}. التخصصات: ${clinicConfig.specialties.map((s) => s.name).join("، ")}.`,
+  description: `${clinicConfig.nameAr} — ${clinicConfig.hours} — ${clinicConfig.address}. التخصصات: ${clinicConfig.specialties.map((s) => s.name).join("، ")}.`,
 };
 
 export const viewport: Viewport = {
@@ -28,7 +28,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl" className={ibmPlexArabic.variable}>
-      <body className="min-h-screen bg-white text-[#0F172A] antialiased selection:bg-[#15803D]/15 selection:text-[#15803D]">
+      <body className="min-h-screen overflow-x-clip bg-white text-[#0F172A] antialiased selection:bg-[#15803D]/15 selection:text-[#15803D]">
         {children}
       </body>
     </html>

@@ -115,25 +115,15 @@ export function ReviewSection() {
             </div>
 
             <div className="mt-5 space-y-2.5">
-              {reviewUrl ? (
-                <a
-                  href={reviewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#15803D] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
-                >
-                  <ExternalLink className="h-4 w-4 shrink-0" />
-                  <span>فتح رابط التقييم في تبويب جديد</span>
-                </a>
-              ) : (
-                <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-[#F8FAFC] px-4 py-3 text-xs font-medium text-[#475569]">
-                  رابط التقييم غير مضاف بعد — أضف{" "}
-                  <code className="font-mono text-[#0F172A]" dir="ltr">
-                    GOOGLE_REVIEW_URL
-                  </code>{" "}
-                  في ملف <code className="font-mono text-[#0F172A]">data/clinic.ts</code>
-                </div>
-              )}
+              <a
+                href={reviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#15803D] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
+              >
+                <ExternalLink className="h-4 w-4 shrink-0" />
+                <span>فتح رابط التقييم في تبويب جديد</span>
+              </a>
 
               <button
                 type="button"

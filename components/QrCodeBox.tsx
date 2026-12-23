@@ -2,6 +2,7 @@
 
 import { QRCodeSVG } from "qrcode.react";
 import { QrCode } from "lucide-react";
+import { PLACEHOLDER_TEXT } from "@/data/clinic";
 
 interface QrCodeBoxProps {
   value: string;
@@ -19,11 +20,8 @@ export function QrCodeBox({ value, size = 180, className = "" }: QrCodeBoxProps)
         className={`flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-4 text-center ${className}`}
       >
         <QrCode className="h-10 w-10 text-[#94A3B8]" strokeWidth={1.5} />
-        <span className="text-xs font-medium leading-relaxed text-[#475569]" dir="ltr">
-          [GOOGLE_REVIEW_URL]
-        </span>
-        <span className="text-[11px] leading-snug text-[#64748B]">
-          يُولَّد رمز QR تلقائيًا عند إضافة الرابط
+        <span className="text-xs font-medium leading-relaxed text-[#475569]">
+          {PLACEHOLDER_TEXT}
         </span>
       </div>
     );
