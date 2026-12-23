@@ -106,8 +106,7 @@ export const clinicConfig = {
     "https://www.google.com/maps/search/?api=1&query=29.8474058,31.2833889",
   GOOGLE_MAPS_EMBED_URL:
     "https://maps.google.com/maps?q=29.8474058,31.2833889&z=16&output=embed",
-  GOOGLE_REVIEW_URL:
-    "https://www.google.com/maps/search/?api=1&query=29.8474058,31.2833889",
+  GOOGLE_REVIEW_URL: "https://share.google/jlrhvs5v3ob3TrHma",
 
   /** التخصصات الأربعة عشر وقائمة الدكاترة تحت كل تخصص */
   specialties: [

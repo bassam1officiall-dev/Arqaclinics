@@ -1,16 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import { buildWhatsAppUrl, clinicConfig } from "@/data/clinic";
 import { StickyHeader } from "@/components/StickyHeader";
 import { SpecialtiesSection } from "@/components/SpecialtiesSection";
 import { ServicesSection } from "@/components/ServicesSection";
 import { ReviewSection } from "@/components/ReviewSection";
-import { PrintableReviewCardModal } from "@/components/PrintableReviewCardModal";
 
 export function ClinicPageClient() {
-  const [isPrintModalOpen, setIsPrintModalOpen] = useState(false);
-
   const primaryPhone = clinicConfig.phones[0];
   const whatsappUrl = buildWhatsAppUrl(
     `السلام عليكم، أرغب في التواصل مع ${clinicConfig.nameAr}`
@@ -250,13 +246,6 @@ export function ClinicPageClient() {
             >
               إنستجرام
             </a>
-            <button
-              type="button"
-              onClick={() => setIsPrintModalOpen(true)}
-              className="inline-flex min-h-[44px] cursor-pointer items-center text-[#006838] underline decoration-[#006838]/60 underline-offset-4 hover:text-[#00522C]"
-            >
-              طباعة كارت التقييم
-            </button>
           </div>
         </div>
       </footer>
@@ -283,12 +272,6 @@ export function ClinicPageClient() {
           </a>
         </div>
       </nav>
-
-      {/* كارت QR للطباعة بمقاس A6 */}
-      <PrintableReviewCardModal
-        isOpen={isPrintModalOpen}
-        onClose={() => setIsPrintModalOpen(false)}
-      />
     </div>
   );
 }
