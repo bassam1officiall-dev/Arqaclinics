@@ -5,7 +5,7 @@ import "./globals.css";
 
 const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "700"],
   variable: "--font-ibm-plex-arabic",
   display: "swap",
 });
@@ -18,7 +18,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#FFFFFF",
+  themeColor: "#FAFAF7",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -28,7 +29,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl" className={ibmPlexArabic.variable}>
-      <body className="min-h-screen overflow-x-clip bg-white text-[#0F172A] antialiased selection:bg-[#15803D]/15 selection:text-[#15803D]">
+      <body className="min-h-screen overflow-x-clip bg-[#FAFAF7] text-[17px] text-[#14201C] antialiased selection:bg-[#006838]/15 selection:text-[#006838]">
         {children}
       </body>
     </html>

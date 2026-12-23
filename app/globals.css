@@ -2,13 +2,12 @@
 
 @theme inline {
   --font-sans: var(--font-ibm-plex-arabic), "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
-  --color-medical-green: #15803d;
-  --color-medical-green-hover: #166534;
-  --color-medical-red: #dc2626;
-  --color-medical-bg: #f8fafc;
-  --color-medical-border: #e2e8f0;
-  --color-medical-ink: #0f172a;
-  --color-medical-muted: #475569;
+  --color-brand: #006838;
+  --color-brand-hover: #00522c;
+  --color-emergency: #b42318;
+  --color-surface: #fafaf7;
+  --color-ink: #14201c;
+  --color-border: #d9d9d2;
 }
 
 html {
@@ -16,9 +15,12 @@ html {
 }
 
 body {
-  background-color: #ffffff;
-  color: #0f172a;
+  background-color: #fafaf7;
+  color: #14201c;
   font-family: var(--font-ibm-plex-arabic), "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
 }
 

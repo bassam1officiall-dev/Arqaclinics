@@ -1,7 +1,6 @@
 "use client";
 
 import { QRCodeSVG } from "qrcode.react";
-import { QrCode } from "lucide-react";
 import { PLACEHOLDER_TEXT } from "@/data/clinic";
 
 interface QrCodeBoxProps {
@@ -17,10 +16,9 @@ export function QrCodeBox({ value, size = 180, className = "" }: QrCodeBoxProps)
     return (
       <div
         style={{ width: size, height: size }}
-        className={`flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-4 text-center ${className}`}
+        className={`flex items-center justify-center border border-dashed border-[#D9D9D2] bg-[#FAFAF7] p-4 text-start ${className}`}
       >
-        <QrCode className="h-10 w-10 text-[#94A3B8]" strokeWidth={1.5} />
-        <span className="text-xs font-medium leading-relaxed text-[#475569]">
+        <span className="text-sm font-medium text-[#14201C]">
           {PLACEHOLDER_TEXT}
         </span>
       </div>
@@ -29,14 +27,14 @@ export function QrCodeBox({ value, size = 180, className = "" }: QrCodeBoxProps)
 
   return (
     <div
-      className={`inline-flex items-center justify-center rounded-2xl border border-[#E2E8F0] bg-white p-3 shadow-xs ${className}`}
+      className={`inline-flex items-center justify-center border border-[#D9D9D2] bg-white p-3 ${className}`}
     >
       <QRCodeSVG
         value={trimmed}
         size={size - 24}
         level="M"
         bgColor="#FFFFFF"
-        fgColor="#0F172A"
+        fgColor="#14201C"
       />
     </div>
   );

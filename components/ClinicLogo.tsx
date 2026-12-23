@@ -8,31 +8,29 @@ interface ClinicLogoProps {
 
 export function ClinicLogo({ size = "sm", className = "" }: ClinicLogoProps) {
   const dimensions = {
-    sm: { wrapper: "h-10 w-10", img: 40, text: "text-[10px]" },
-    md: { wrapper: "h-24 w-24", img: 96, text: "text-xs" },
-    lg: { wrapper: "h-28 w-28 sm:h-36 sm:w-36", img: 144, text: "text-xs" },
+    sm: { wrapper: "h-10 w-10", img: 40 },
+    md: { wrapper: "h-20 w-20", img: 80 },
+    lg: { wrapper: "h-24 w-24", img: 96 },
   }[size];
 
   if (!clinicConfig.logoPath) {
     return (
       <div
-        className={`flex shrink-0 items-center justify-center rounded-xl border border-dashed border-[#CBD5E1] bg-[#F8FAFC] text-center font-medium text-[#475569] ${dimensions.wrapper} ${dimensions.text} ${className}`}
+        className={`flex shrink-0 items-center justify-center border border-dashed border-[#D9D9D2] bg-white text-start text-xs font-medium text-[#14201C] ${dimensions.wrapper} ${className}`}
       >
-        <span>[شعار العيادة]</span>
+        <span>{clinicConfig.nameAr}</span>
       </div>
     );
   }
 
   return (
-    <div
-      className={`relative shrink-0 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white ${dimensions.wrapper} ${className}`}
-    >
+    <div className={`relative shrink-0 bg-white ${dimensions.wrapper} ${className}`}>
       <Image
         src={clinicConfig.logoPath}
         alt={`شعار ${clinicConfig.nameAr}`}
         width={dimensions.img}
         height={dimensions.img}
-        className="h-full w-full object-contain p-0.5"
+        className="h-full w-full object-contain"
         priority={size !== "md"}
       />
     </div>

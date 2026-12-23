@@ -1,6 +1,6 @@
 "use client";
 
-import { Printer, X } from "lucide-react";
+import { X } from "lucide-react";
 import { clinicConfig } from "@/data/clinic";
 import { ClinicLogo } from "@/components/ClinicLogo";
 import { QrCodeBox } from "@/components/QrCodeBox";
@@ -22,66 +22,68 @@ export function PrintableReviewCardModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/55 p-4 backdrop-blur-[2px] print:static print:bg-white print:p-0"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#14201C]/55 p-4 print:static print:bg-white print:p-0"
       role="dialog"
       aria-modal="true"
       aria-labelledby="print-card-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-lg print:w-auto print:max-w-none print:border-none print:p-0 print:shadow-none"
+        className="w-full max-w-md border border-[#D9D9D2] bg-[#FAFAF7] p-5 text-start print:w-auto print:max-w-none print:border-none print:bg-white print:p-0"
         onClick={(e) => e.stopPropagation()}
       >
         {/* شريط علوي للتحكم (مخفي عند الطباعة) */}
-        <div className="no-print mb-4 flex items-center justify-between gap-3 border-b border-[#E2E8F0] pb-3">
+        <div className="no-print mb-4 flex items-center justify-between gap-3 border-b border-[#D9D9D2] pb-3">
           <div>
             <h3
               id="print-card-title"
-              className="text-base font-bold text-[#0F172A]"
+              className="text-[18px] font-bold text-[#14201C]"
             >
               كارت تقييم العيادة للطباعة (A6)
             </h3>
-            <p className="text-xs text-[#475569]">
-              المقاس: 105 × 148 مم — جاهز للطباعة مباشرة
+            <p className="text-[14px] text-[#14201C]/75">
+              المقاس: 105 × 148 مم
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="إغلاق معاينة الطباعة"
-            className="cursor-pointer rounded-lg p-1.5 text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[4px] border border-[#D9D9D2] bg-white text-[#14201C] hover:border-[#006838] hover:text-[#006838]"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* جسم الكارت القابل للطباعة بمقاس A6 */}
-        <div className="print-only-card mx-auto flex aspect-[105/148] w-full max-w-[300px] flex-col items-center justify-between rounded-2xl border-2 border-[#E2E8F0] bg-white p-6 text-center">
-          <div className="flex flex-col items-center gap-3">
+        <div className="print-only-card flex aspect-[105/148] w-full max-w-[300px] flex-col items-start justify-between border border-[#D9D9D2] bg-white p-6 text-start">
+          <div className="flex items-center gap-3">
             <ClinicLogo size="md" />
             <div>
-              <p className="text-base font-bold text-[#0F172A]">
+              <p className="text-[17px] font-bold text-[#14201C]">
                 {clinicConfig.nameAr}
               </p>
-              <p className="text-xs text-[#475569]">{clinicConfig.location}</p>
+              <p className="text-[13px] text-[#14201C]/75">
+                {clinicConfig.location}
+              </p>
             </div>
           </div>
 
-          <div className="my-3 space-y-1.5">
-            <p className="text-sm font-bold leading-relaxed text-[#0F172A]">
-              رأيك يهمنا — قيّم {clinicConfig.nameAr} على جوجل
+          <div className="my-3 space-y-1">
+            <p className="text-[16px] font-bold leading-snug text-[#14201C]">
+              زرت العيادة؟ قيّمنا على جوجل
             </p>
-            <p className="text-[11px] text-[#475569]">
+            <p className="text-[13px] text-[#14201C]/75">
               امسح رمز QR بكاميرا الهاتف
             </p>
           </div>
 
-          <div className="flex justify-center">
+          <div>
             <QrCodeBox value={clinicConfig.GOOGLE_REVIEW_URL} size={156} />
           </div>
 
-          <div className="mt-3 w-full border-t border-[#E2E8F0] pt-2.5 text-[11px] font-medium text-[#475569]">
-            <p>{clinicConfig.description}</p>
+          <div className="mt-3 w-full border-t border-[#D9D9D2] pt-2.5 text-[12px] font-medium text-[#14201C]/80">
+            <p>{clinicConfig.hours}</p>
           </div>
         </div>
 
@@ -90,15 +92,14 @@ export function PrintableReviewCardModal({
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#15803D] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
+            className="inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center rounded-[4px] bg-[#006838] px-4 py-2.5 text-[15px] font-bold text-white transition-colors hover:bg-[#00522C]"
           >
-            <Printer className="h-4 w-4 shrink-0" />
-            <span>طباعة الكارت</span>
+            طباعة الكارت
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm font-medium text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[4px] border border-[#D9D9D2] bg-white px-4 py-2.5 text-[15px] font-medium text-[#14201C] transition-colors hover:border-[#006838] hover:text-[#006838]"
           >
             إلغاء
           </button>

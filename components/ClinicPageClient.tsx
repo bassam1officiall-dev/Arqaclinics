@@ -1,18 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Clock,
-  ExternalLink,
-  Facebook,
-  Instagram,
-  MapPin,
-  MessageCircle,
-  Phone,
-  Printer,
-} from "lucide-react";
 import { buildWhatsAppUrl, clinicConfig } from "@/data/clinic";
-import { ClinicLogo } from "@/components/ClinicLogo";
 import { StickyHeader } from "@/components/StickyHeader";
 import { SpecialtiesSection } from "@/components/SpecialtiesSection";
 import { ServicesSection } from "@/components/ServicesSection";
@@ -26,197 +15,194 @@ export function ClinicPageClient() {
   const whatsappUrl = buildWhatsAppUrl(
     `السلام عليكم، أرغب في التواصل مع ${clinicConfig.nameAr}`
   );
+  const reviewUrl = clinicConfig.GOOGLE_REVIEW_URL.trim();
 
   return (
     <div
       id="top"
-      className="min-h-screen overflow-x-clip bg-white pb-24 md:pb-0"
+      className="min-h-screen overflow-x-clip bg-[#FAFAF7] pb-[calc(72px+env(safe-area-inset-bottom))] text-[#14201C] md:pb-0"
     >
-      {/* 1. شريط علوي ثابت */}
+      {/* الهيدر */}
       <StickyHeader />
 
       <main className="no-print">
-        {/* 2. الواجهة الرئيسية (Hero) */}
-        <section className="bg-white py-12 md:py-16">
-          <div className="mx-auto max-w-4xl px-4 text-center">
-            <div className="mb-5 flex justify-center">
-              <ClinicLogo size="lg" />
-            </div>
+        {/* الهيرو — pt-10 pb-6 */}
+        <section className="bg-[#FAFAF7] pt-10 pb-6">
+          <div className="mx-auto max-w-6xl px-4 text-start">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end md:gap-10">
+              {/* العنوان والإجراءات: 8 أعمدة على اليمين في الديسكتوب */}
+              <div className="md:col-span-8">
+                <h1 className="text-[44px] font-bold leading-[1.2] text-[#14201C] md:text-[72px]">
+                  عيادات وطوارئ ٢٤ ساعة في البدرشين
+                </h1>
 
-            <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DC2626]/10 px-3 py-1 text-xs font-semibold text-[#DC2626]">
-                <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
-                <span>{clinicConfig.emergencyBadge}</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1 text-xs font-semibold text-[#0F172A]">
-                <Clock className="h-3.5 w-3.5 shrink-0 text-[#15803D]" />
-                <span>{clinicConfig.hours}</span>
-              </span>
-            </div>
+                <p className="mt-3 text-[17px] font-bold text-[#14201C]">
+                  {clinicConfig.fullName}
+                </p>
 
-            <h1 className="text-3xl font-bold leading-tight text-[#0F172A] sm:text-4xl">
-              {clinicConfig.nameAr}
-              <span
-                className="mt-1 block text-xl font-semibold text-[#475569] sm:mt-1.5 sm:text-2xl"
-                dir="ltr"
-              >
-                ({clinicConfig.nameEn})
-              </span>
-            </h1>
+                <p className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-[#14201C]/80 md:text-[17px]">
+                  طريق مصر أسيوط السريع، بجوار البنك الأهلي المصري، أعلى صيدلية د. أحمد شكري
+                </p>
 
-            <p className="mt-3 text-base text-[#475569] sm:text-lg">
-              {clinicConfig.description} — {clinicConfig.location}
-            </p>
-            <p className="mt-1.5 text-sm text-[#475569]">
-              {clinicConfig.address}
-            </p>
-
-            {/* زرين رئيسيين بضغطة واحدة */}
-            <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-              <a
-                href={`tel:${primaryPhone.tel}`}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#15803D] px-7 py-3.5 text-base font-semibold text-white shadow-xs transition-colors hover:bg-[#166534]"
-              >
-                <Phone className="h-5 w-5 shrink-0" />
-                <span>اتصل الآن</span>
-              </a>
-
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-7 py-3.5 text-base font-semibold text-[#0F172A] shadow-xs transition-colors hover:border-[#15803D] hover:text-[#15803D]"
-              >
-                <MessageCircle className="h-5 w-5 shrink-0 text-[#15803D]" />
-                <span>تواصل عبر واتساب</span>
-              </a>
-            </div>
-
-            {/* الأرقام الثلاثة قابلة للضغط مباشرة للاتصال */}
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
-              {clinicConfig.phones.map((phone) => (
-                <a
-                  key={phone.tel}
-                  href={`tel:${phone.tel}`}
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#15803D] hover:bg-white hover:text-[#15803D]"
-                  aria-label={`اتصل على الرقم ${phone.display}`}
-                >
-                  <Phone className="h-3.5 w-3.5 shrink-0 text-[#15803D]" />
-                  <span dir="ltr">{phone.display}</span>
-                  {phone.label && (
-                    <span className="text-[11px] font-medium text-[#64748B]">
-                      ({phone.label})
+                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <a
+                    href={`tel:${primaryPhone.tel}`}
+                    className="inline-flex min-h-[48px] items-center justify-center rounded-[4px] bg-[#006838] px-6 py-3 text-[17px] font-bold text-white transition-colors hover:bg-[#00522C]"
+                  >
+                    اتصل{" "}
+                    <span className="ms-1.5" dir="ltr">
+                      {primaryPhone.display}
                     </span>
-                  )}
+                  </a>
+
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center text-[17px] font-medium text-[#14201C] underline decoration-[#14201C]/50 underline-offset-4 transition-colors hover:text-[#006838] hover:decoration-[#006838]"
+                  >
+                    احجز أو اسأل على واتساب
+                  </a>
+                </div>
+              </div>
+
+              {/* شريط الأرقام + لينك الخريطة: 4 أعمدة على الشمال في الديسكتوب */}
+              <div className="md:col-span-4">
+                <div className="grid grid-cols-3 border-y border-[#D9D9D2] md:grid-cols-1">
+                  <div className="pe-2 py-3.5 md:border-b md:border-[#D9D9D2] md:pe-0 md:py-4">
+                    <p className="text-[24px] font-bold leading-tight text-[#14201C] sm:text-[32px]">
+                      ٢٤/٧
+                    </p>
+                    <p className="mt-1 text-[13px] leading-snug text-[#14201C]/75 sm:text-[14px]">
+                      مفتوح طول الأسبوع
+                    </p>
+                  </div>
+
+                  <a
+                    href="#specialties"
+                    className="block border-s border-[#D9D9D2] px-2 py-3.5 transition-colors hover:text-[#006838] md:border-s-0 md:border-b md:px-0 md:py-4"
+                  >
+                    <p className="text-[24px] font-bold leading-tight text-[#006838] sm:text-[32px]">
+                      ١٤
+                    </p>
+                    <p className="mt-1 text-[13px] leading-snug text-[#14201C]/75 underline decoration-[#D9D9D2] underline-offset-4 sm:text-[14px]">
+                      تخصص
+                    </p>
+                  </a>
+
+                  <div className="border-s border-[#D9D9D2] ps-2 py-3.5 md:border-s-0 md:ps-0 md:py-4">
+                    <p className="text-[24px] font-bold leading-tight text-[#14201C] sm:text-[32px]">
+                      ٢٤ ساعة
+                    </p>
+                    <p className="mt-1 text-[13px] leading-snug text-[#14201C]/75 sm:text-[14px]">
+                      صيدلية تحت العيادة
+                    </p>
+                  </div>
+                </div>
+
+                <a
+                  href="#contact"
+                  className="mt-3 hidden items-center text-[15px] font-medium text-[#006838] underline decoration-[#006838]/60 underline-offset-4 hover:text-[#00522C] md:inline-flex"
+                >
+                  الموقع والأرقام على الخريطة
                 </a>
-              ))}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 3. قسم التخصصات والدكاترة (14 تخصص) */}
+        {/* التخصصات — py-20 */}
         <SpecialtiesSection />
 
-        {/* 4. قسم الخدمات الطبية المتكاملة */}
+        {/* الخدمات — py-12 */}
         <ServicesSection />
 
-        {/* 5. قسم الطوارئ والتواصل والخريطة */}
+        {/* التواصل والخريطة — pt-24 pb-12 */}
         <section
-          id="emergency"
-          className="border-t border-[#E2E8F0] bg-white py-12 md:py-16"
+          id="contact"
+          className="border-t border-[#D9D9D2] bg-[#FAFAF7] pt-24 pb-12"
         >
-          <div className="mx-auto max-w-4xl px-4">
-            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 shadow-xs sm:p-7">
-              <div className="mb-6 flex flex-col items-start justify-between gap-3 border-b border-[#E2E8F0] pb-5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DC2626]/10 px-3 py-1 text-xs font-semibold text-[#DC2626]">
-                    <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
-                    {clinicConfig.emergencyBadge}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3 py-1 text-xs font-semibold text-[#0F172A]">
-                    <Clock className="h-3.5 w-3.5 shrink-0 text-[#15803D]" />
-                    {clinicConfig.hours}
-                  </span>
-                </div>
+          <div className="mx-auto max-w-6xl px-4 text-start">
+            <h2 className="mb-8 text-[28px] font-bold leading-[1.2] text-[#14201C] md:text-[36px]">
+              إزاي توصلنا
+            </h2>
 
-                <div>
-                  <h2 className="text-2xl font-bold text-[#0F172A]">
-                    الطوارئ والتواصل المباشر
-                  </h2>
-                  <p className="mt-1.5 flex items-start gap-2 text-sm leading-relaxed text-[#475569]">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#15803D]" />
-                    <span>
-                      {clinicConfig.address}{" "}
-                      <span
-                        className="inline-block font-medium text-[#0F172A]"
-                        dir="ltr"
-                      >
-                        (Plus Code: {clinicConfig.plusCode})
-                      </span>
-                    </span>
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
+              {/* العنوان والأرقام الثلاثة والروابط على اليمين (start) */}
+              <div className="space-y-6 md:col-span-5">
+                <div className="space-y-1.5">
+                  <p className="text-[17px] leading-relaxed text-[#14201C]">
+                    {clinicConfig.address}
+                  </p>
+                  <p className="text-[15px] font-medium text-[#14201C]/80">
+                    {clinicConfig.hours} — Plus Code:{" "}
+                    <span dir="ltr">{clinicConfig.plusCode}</span>
                   </p>
                 </div>
-              </div>
 
-              {/* أزرار الاتصال المباشر بالأرقام الثلاثة */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {clinicConfig.phones.map((phone) => (
+                {/* الأرقام الثلاثة بحجم 24px */}
+                <ul className="border-t border-[#D9D9D2]">
+                  {clinicConfig.phones.map((phone) => (
+                    <li
+                      key={phone.tel}
+                      className="flex items-baseline justify-between gap-4 border-b border-[#D9D9D2] py-3"
+                    >
+                      <a
+                        href={`tel:${phone.tel}`}
+                        dir="ltr"
+                        className="inline-flex min-h-[44px] items-center text-[24px] font-bold text-[#14201C] transition-colors hover:text-[#006838]"
+                      >
+                        {phone.display}
+                      </a>
+                      {phone.label && (
+                        <span className="text-[14px] text-[#14201C]/70">
+                          {phone.label}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+
+                {/* روابط مباشرة */}
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[16px] font-medium">
                   <a
-                    key={phone.tel}
-                    href={`tel:${phone.tel}`}
-                    className="flex flex-col items-center justify-center gap-0.5 rounded-2xl border border-[#E2E8F0] bg-white p-4 text-center shadow-xs transition-colors hover:border-[#15803D] hover:text-[#15803D]"
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center text-[#006838] underline underline-offset-4 hover:text-[#00522C]"
                   >
-                    <span className="inline-flex items-center gap-2 text-base font-bold text-[#0F172A]">
-                      <Phone className="h-4 w-4 shrink-0 text-[#15803D]" />
-                      <span dir="ltr">{phone.display}</span>
-                    </span>
-                    {phone.label && (
-                      <span className="text-xs font-medium text-[#64748B]">
-                        {phone.label}
-                      </span>
-                    )}
+                    واتساب
                   </a>
-                ))}
+                  <a
+                    href={clinicConfig.GOOGLE_MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 hover:text-[#006838] hover:decoration-[#006838]"
+                  >
+                    افتح على خرائط جوجل
+                  </a>
+                  <a
+                    href={clinicConfig.facebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 hover:text-[#006838] hover:decoration-[#006838]"
+                  >
+                    فيسبوك
+                  </a>
+                  <a
+                    href={clinicConfig.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 hover:text-[#006838] hover:decoration-[#006838]"
+                  >
+                    إنستجرام
+                  </a>
+                </div>
               </div>
 
-              {/* واتساب + فيسبوك + إنستجرام */}
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#15803D] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
-                >
-                  <MessageCircle className="h-4 w-4 shrink-0" />
-                  <span>واتساب</span>
-                </a>
-
-                <a
-                  href={clinicConfig.facebookUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-4 py-3 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#15803D] hover:text-[#15803D]"
-                >
-                  <Facebook className="h-4 w-4 shrink-0 text-[#15803D]" />
-                  <span>فيسبوك</span>
-                  <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#94A3B8]" />
-                </a>
-
-                <a
-                  href={clinicConfig.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-4 py-3 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#15803D] hover:text-[#15803D]"
-                >
-                  <Instagram className="h-4 w-4 shrink-0 text-[#15803D]" />
-                  <span>إنستجرام</span>
-                  <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#94A3B8]" />
-                </a>
-              </div>
-
-              {/* خريطة جوجل المدمجة + زر الاتجاهات */}
-              <div className="mt-5 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-xs">
-                <div className="relative aspect-[16/10] w-full sm:aspect-[16/8]">
+              {/* الخريطة المدمجة على الشمال (end) */}
+              <div className="md:col-span-7">
+                <div className="aspect-[16/10] w-full overflow-hidden border border-[#D9D9D2] bg-white">
                   <iframe
                     src={clinicConfig.GOOGLE_MAPS_EMBED_URL}
                     title={`موقع ${clinicConfig.nameAr} على خرائط جوجل`}
@@ -226,130 +212,77 @@ export function ClinicPageClient() {
                     allowFullScreen
                   />
                 </div>
-                <div className="flex flex-col items-stretch justify-between gap-3 border-t border-[#E2E8F0] p-4 sm:flex-row sm:items-center">
-                  <div className="min-w-0">
-                    <p className="text-sm font-bold text-[#0F172A]">
-                      {clinicConfig.nameAr}
-                    </p>
-                    <p className="text-xs text-[#475569]">
-                      Plus Code: <span dir="ltr">{clinicConfig.plusCode}</span>
-                    </p>
-                  </div>
-                  <a
-                    href={clinicConfig.GOOGLE_MAPS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#15803D] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
-                  >
-                    <MapPin className="h-4 w-4 shrink-0" />
-                    <span>افتح الموقع على خرائط جوجل</span>
-                    <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                  </a>
-                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 6. قسم تقييم العيادة على جوجل مابس */}
+        {/* التقييم — py-6 */}
         <ReviewSection />
       </main>
 
-      {/* 7. الفوتر */}
-      <footer className="no-print border-t border-[#E2E8F0] bg-white py-10">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-start">
-            {/* الشعار والاسم والعنوان وساعات العمل */}
-            <div className="flex flex-col items-center gap-3 sm:flex-row">
-              <ClinicLogo size="sm" />
-              <div className="space-y-0.5">
-                <p className="text-base font-bold text-[#0F172A]">
-                  {clinicConfig.fullName}
-                </p>
-                <p className="text-xs text-[#475569]">
-                  {clinicConfig.address}
-                </p>
-                <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#15803D]">
-                  <Clock className="h-3.5 w-3.5 shrink-0" />
-                  <span>{clinicConfig.hours}</span>
-                </p>
-              </div>
-            </div>
-
-            {/* أرقام الهاتف */}
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              {clinicConfig.phones.map((phone) => (
-                <a
-                  key={phone.tel}
-                  href={`tel:${phone.tel}`}
-                  className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#15803D] hover:text-[#15803D]"
-                  dir="ltr"
-                >
-                  {phone.display}
-                </a>
-              ))}
-            </div>
-
-            {/* السوشيال وزر طباعة كارت التقييم */}
-            <div className="flex flex-wrap items-center justify-center gap-2.5">
-              <a
-                href={clinicConfig.facebookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#15803D] hover:text-[#15803D]"
-              >
-                <Facebook className="h-4 w-4 text-[#15803D]" />
-                <span>فيسبوك</span>
-              </a>
-
-              <a
-                href={clinicConfig.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#15803D] hover:text-[#15803D]"
-              >
-                <Instagram className="h-4 w-4 text-[#15803D]" />
-                <span>إنستجرام</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={() => setIsPrintModalOpen(true)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#15803D]/30 bg-[#15803D]/5 px-3.5 py-2 text-xs font-semibold text-[#15803D] transition-colors hover:bg-[#15803D] hover:text-white"
-              >
-                <Printer className="h-4 w-4" />
-                <span>طباعة كارت التقييم</span>
-              </button>
-            </div>
+      {/* الفوتر */}
+      <footer className="no-print border-t border-[#D9D9D2] bg-[#FAFAF7] py-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-start md:flex-row md:items-center">
+          <div className="space-y-1">
+            <p className="text-[16px] font-bold text-[#14201C]">
+              {clinicConfig.fullName}
+            </p>
+            <p className="text-[14px] text-[#14201C]/75">
+              {clinicConfig.hours} — {clinicConfig.location}
+            </p>
           </div>
 
-          <div className="mt-6 border-t border-[#E2E8F0] pt-4 text-center text-xs text-[#64748B]">
-            {clinicConfig.nameAr} — {clinicConfig.description} — {clinicConfig.hours}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] font-medium">
+            <a
+              href={clinicConfig.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 hover:text-[#006838] hover:decoration-[#006838]"
+            >
+              فيسبوك
+            </a>
+            <a
+              href={clinicConfig.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 hover:text-[#006838] hover:decoration-[#006838]"
+            >
+              إنستجرام
+            </a>
+            <button
+              type="button"
+              onClick={() => setIsPrintModalOpen(true)}
+              className="inline-flex min-h-[44px] cursor-pointer items-center text-[#006838] underline decoration-[#006838]/60 underline-offset-4 hover:text-[#00522C]"
+            >
+              طباعة كارت التقييم
+            </button>
           </div>
         </div>
       </footer>
 
-      {/* شريط موبايل سفلي ثابت */}
-      <div className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-[#E2E8F0] bg-white/95 p-3 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] backdrop-blur-sm md:hidden">
-        <div className="mx-auto grid max-w-md grid-cols-2 gap-2.5">
+      {/* شريط الموبايل الثابت (أقل من md) */}
+      <nav
+        aria-label="إجراءات سريعة"
+        className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-[#D9D9D2] bg-[#FAFAF7] pb-[env(safe-area-inset-bottom)] md:hidden"
+      >
+        <div className="grid min-h-[56px] grid-cols-3 items-stretch">
           <a
-            href={`tel:${primaryPhone.tel}`}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#15803D] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
+            href="tel:+201271914172"
+            className="col-span-2 inline-flex min-h-[56px] items-center justify-center rounded-none bg-[#006838] px-4 text-[17px] font-bold text-white transition-colors hover:bg-[#00522C]"
           >
-            <Phone className="h-4 w-4 shrink-0" />
-            <span>اتصال</span>
+            اتصل الآن
           </a>
           <a
-            href={whatsappUrl}
+            href={reviewUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#15803D] hover:text-[#15803D]"
+            className="col-span-1 inline-flex min-h-[56px] items-center justify-center border-s border-[#D9D9D2] px-2 text-start text-[13px] font-bold leading-tight text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 transition-colors hover:text-[#006838]"
           >
-            <MessageCircle className="h-4 w-4 shrink-0 text-[#15803D]" />
-            <span>واتساب</span>
+            قيّمنا على جوجل
           </a>
         </div>
-      </div>
+      </nav>
 
       {/* كارت QR للطباعة بمقاس A6 */}
       <PrintableReviewCardModal

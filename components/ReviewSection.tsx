@@ -1,136 +1,93 @@
 "use client";
 
 import { useState } from "react";
-import { ExternalLink, Star, X } from "lucide-react";
+import { X } from "lucide-react";
 import { clinicConfig } from "@/data/clinic";
 import { QrCodeBox } from "@/components/QrCodeBox";
 
 export function ReviewSection() {
-  const [selectedRating, setSelectedRating] = useState<number>(0);
-  const [hoveredRating, setHoveredRating] = useState<number>(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
-
   const reviewUrl = clinicConfig.GOOGLE_REVIEW_URL.trim();
-  const displayRating = hoveredRating || selectedRating;
 
   return (
     <section
       id="review"
-      className="no-print border-t border-[#E2E8F0] bg-[#F8FAFC] py-12 md:py-16"
+      className="no-print border-t border-[#D9D9D2] bg-[#FAFAF7] py-6"
     >
-      <div className="mx-auto max-w-3xl px-4">
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 text-center shadow-xs md:p-8">
-          <h2 className="text-2xl font-bold text-[#0F172A]">
-            تقييم العيادة على جوجل مابس
-          </h2>
-          <p className="mt-2 text-sm text-[#475569] md:text-base">
-            رأيك يساعدنا على تحسين الخدمة — شارك تجربتك في {clinicConfig.nameAr}
-          </p>
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-start">
+        <p className="text-[17px] font-medium text-[#14201C]">
+          زرت العيادة؟ قيّمنا على جوجل
+        </p>
 
-          {/* 5 نجوم تفاعلية */}
-          <div
-            className="mt-6 flex items-center justify-center gap-2"
-            role="group"
-            aria-label="اختر تقييمك من 1 إلى 5 نجوم"
+        <div className="flex flex-wrap items-center gap-5">
+          <a
+            href={reviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center text-[17px] font-bold text-[#006838] underline decoration-[#006838] underline-offset-4 transition-colors hover:text-[#00522C]"
           >
-            {[1, 2, 3, 4, 5].map((star) => {
-              const active = star <= displayRating;
-              return (
-                <button
-                  key={star}
-                  type="button"
-                  onClick={() => setSelectedRating(star)}
-                  onMouseEnter={() => setHoveredRating(star)}
-                  onMouseLeave={() => setHoveredRating(0)}
-                  aria-label={`تقييم ${star} من 5`}
-                  aria-pressed={selectedRating === star}
-                  className="cursor-pointer rounded-lg p-1.5 transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D]"
-                >
-                  <Star
-                    className={`h-8 w-8 transition-colors sm:h-9 sm:w-9 ${
-                      active
-                        ? "fill-[#15803D] text-[#15803D]"
-                        : "text-[#CBD5E1]"
-                    }`}
-                    strokeWidth={1.6}
-                  />
-                </button>
-              );
-            })}
-          </div>
-
-          {selectedRating > 0 && (
-            <p className="mt-3 text-xs font-medium text-[#15803D]">
-              شكرًا لاختيارك — يمكنك إكمال التقييم مباشرة عبر جوجل من الزر أدناه
-            </p>
-          )}
-
-          <div className="mt-6">
-            <button
-              type="button"
-              onClick={() => setIsModalOpen(true)}
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#15803D] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
-            >
-              <Star className="h-4 w-4 shrink-0" />
-              <span>قيّم العيادة على جوجل</span>
-            </button>
-          </div>
+            قيّمنا على جوجل
+          </a>
+          <button
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            className="inline-flex min-h-[44px] cursor-pointer items-center text-[15px] font-medium text-[#14201C] underline decoration-[#D9D9D2] underline-offset-4 transition-colors hover:text-[#006838] hover:decoration-[#006838]"
+          >
+            رمز QR للتقييم
+          </button>
         </div>
       </div>
 
-      {/* Modal داخل نفس الصفحة حتى لا يفقد المريض الصفحة */}
       {isModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/50 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#14201C]/50 p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="review-modal-title"
           onClick={() => setIsModalOpen(false)}
         >
           <div
-            className="relative w-full max-w-sm rounded-2xl border border-[#E2E8F0] bg-white p-6 text-center shadow-lg"
+            className="relative w-full max-w-sm border border-[#D9D9D2] bg-[#FAFAF7] p-6 text-start"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}
               aria-label="إغلاق النافذة"
-              className="absolute start-4 top-4 cursor-pointer rounded-lg p-1.5 text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+              className="absolute end-4 top-4 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[4px] border border-[#D9D9D2] bg-white text-[#14201C] hover:border-[#006838] hover:text-[#006838]"
             >
               <X className="h-5 w-5" />
             </button>
 
             <h3
               id="review-modal-title"
-              className="text-lg font-bold text-[#0F172A]"
+              className="pe-12 text-[20px] font-bold text-[#14201C]"
             >
               قيّم {clinicConfig.nameAr}
             </h3>
-            <p className="mt-1.5 text-sm text-[#475569]">
-              امسح رمز QR بكاميرا الهاتف أو افتح رابط التقييم في تبويب جديد
+            <p className="mt-2 text-[15px] text-[#14201C]/80">
+              امسح رمز QR بكاميرا الهاتف أو افتح رابط التقييم مباشرة
             </p>
 
-            <div className="mt-5 flex justify-center">
-              <QrCodeBox value={reviewUrl} size={190} />
+            <div className="mt-5">
+              <QrCodeBox value={reviewUrl} size={184} />
             </div>
 
-            <div className="mt-5 space-y-2.5">
+            <div className="mt-5 flex flex-col gap-2.5">
               <a
                 href={reviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#15803D] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
+                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[4px] bg-[#006838] px-4 py-2.5 text-[15px] font-bold text-white transition-colors hover:bg-[#00522C]"
               >
-                <ExternalLink className="h-4 w-4 shrink-0" />
-                <span>فتح رابط التقييم في تبويب جديد</span>
+                فتح رابط التقييم على جوجل
               </a>
-
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="inline-flex w-full cursor-pointer items-center justify-center rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm font-medium text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+                className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-[4px] border border-[#D9D9D2] bg-white px-4 py-2.5 text-[15px] font-medium text-[#14201C] transition-colors hover:border-[#006838] hover:text-[#006838]"
               >
-                إغلاق والعودة للصفحة
+                إغلاق
               </button>
             </div>
           </div>
