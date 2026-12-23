@@ -13,13 +13,13 @@ export function StickyHeader() {
   return (
     <header className="no-print sticky top-0 z-40 border-b border-[#D9D9D2] bg-[#FAFAF7]">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-4 sm:py-2.5">
-        {/* الشكل لوحده من اللوجو بارتفاع 40px على اليمين */}
+        {/* اللوجو الكامل الشفاف على اليمين */}
         <a
           href="#top"
           className="inline-flex min-h-[44px] shrink-0 items-center focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006838]"
           aria-label={clinicConfig.nameAr}
         >
-          <ClinicLogo variant="mark" />
+          <ClinicLogo variant="full" size="header" />
         </a>
 
         {/* في الديسكتوب: منيو داخلي بسيط + الطوارئ + الرقم */}

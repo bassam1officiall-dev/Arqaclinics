@@ -3,7 +3,7 @@ import { clinicConfig } from "@/data/clinic";
 
 interface ClinicLogoProps {
   variant?: "full" | "mark";
-  size?: "sm" | "md" | "lg";
+  size?: "header" | "sm" | "md" | "lg";
   className?: string;
 }
 
@@ -26,10 +26,24 @@ export function ClinicLogo({
   }
 
   const dimensions = {
+    header: { wrapper: "h-11 sm:h-12 w-auto", img: 96 },
     sm: { wrapper: "h-10 w-14", img: 56 },
     md: { wrapper: "h-16 w-24", img: 96 },
     lg: { wrapper: "h-20 w-28", img: 112 },
   }[size];
+
+  if (size === "header" && clinicConfig.logoPath) {
+    return (
+      <Image
+        src={clinicConfig.logoPath}
+        alt={`شعار ${clinicConfig.nameAr}`}
+        width={140}
+        height={96}
+        className={`h-11 w-auto shrink-0 object-contain sm:h-12 ${className}`}
+        priority
+      />
+    );
+  }
 
   if (!clinicConfig.logoPath) {
     return (
